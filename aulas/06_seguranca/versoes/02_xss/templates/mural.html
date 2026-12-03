@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block conteudo %}
+  <h1>Mural de usuários</h1>
+  <ul>
+  {% for u in usuarios %}
+    {# ❌ VULNERÁVEL: | safe desliga o escape do Jinja e deixa o HTML cru passar #}
+    <li>{{ u.nome_exibicao | safe }} <small>(@{{ u.nome }})</small></li>
+  {% endfor %}
+  </ul>
+  <p><a href="{{ url_for('perfil') }}">Mudar meu nome de exibição</a> · <a href="{{ url_for('inicio') }}">Início</a></p>
+{% endblock %}
